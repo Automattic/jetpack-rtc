@@ -6,7 +6,7 @@
 	"require": {
 		"php": ">=7.4",
 		"automattic/jetpack-assets": "^5.0.26",
-		"automattic/jetpack-connection": "^9.23.0"
+		"automattic/jetpack-connection": "^9.23.1"
 	},
 	"require-dev": {
 		"automattic/phpunit-select-config": "^1.0.12",
