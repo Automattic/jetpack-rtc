@@ -1,39 +1,26 @@
 {
 	"name": "automattic/jetpack-rtc",
 	"description": "Real-time collaboration websocket transport support using WordPress.com infrastructure",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-assets": "^5.0.27",
-		"automattic/jetpack-connection": "^9.24.0"
+		"automattic/jetpack-assets": "^5.0.28-alpha",
+		"automattic/jetpack-connection": "^9.24.1-alpha"
 	},
 	"require-dev": {
-		"automattic/phpunit-select-config": "^1.0.12",
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
 		"yoast/phpunit-polyfills": "^4.0.0"
 	},
+	"suggest": {
+		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
-	},
-	"scripts": {
-		"build-development": [
-			"pnpm run build"
-		],
-		"build-production": [
-			"NODE_ENV=production BABEL_ENV=production pnpm run build"
-		],
-		"phpunit": [
-			"phpunit-select-config phpunit.#.xml.dist --colors=always"
-		],
-		"test-php": "@composer phpunit",
-		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"suggest": {
-		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	},
 	"extra": {
 		"branch-alias": {
@@ -47,5 +34,18 @@
 		"version-constants": {
 			"::PACKAGE_VERSION": "src/class-rtc.php"
 		}
+	},
+	"scripts": {
+		"build-development": [
+			"pnpm run build"
+		],
+		"build-production": [
+			"NODE_ENV=production BABEL_ENV=production pnpm run build"
+		],
+		"phpunit": [
+			"phpunit-select-config phpunit.#.xml.dist --colors=always"
+		],
+		"test-php": "@composer phpunit",
+		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
 	}
 }
